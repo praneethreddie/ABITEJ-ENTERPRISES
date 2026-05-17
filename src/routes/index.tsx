@@ -1,12 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import HeroVideo from "@/components/HeroVideo";
+import ExpandOnHover from "@/components/ui/expand-cards";
 import {
-  Sprout,
-  Flower2,
-  Droplets,
-  TreePine,
-  Scissors,
-  Trees,
   Phone,
   Mail,
   Clock,
@@ -43,38 +38,7 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-const services = [
-  {
-    icon: Sprout,
-    title: "Landscape Development",
-    desc: "End-to-end ground engineering — site assessment, soil prep, land grading, installation & long-term maintenance.",
-  },
-  {
-    icon: Flower2,
-    title: "Garden Design & Planting",
-    desc: "From traditional Indian gardens to lush tropical retreats — custom designs, seasonal schemes & structural beds.",
-  },
-  {
-    icon: Droplets,
-    title: "Irrigation & Sprinklers",
-    desc: "Smart hydraulic layouts, drip lines, automated pop-up sprinklers & timer programming for water efficiency.",
-  },
-  {
-    icon: TreePine,
-    title: "Plant & Tree Supply",
-    desc: "Bulk B2B and residential botanical logistics — native & exotic species sourced from trusted nurseries.",
-  },
-  {
-    icon: Scissors,
-    title: "Lawn Mowing & Maintenance",
-    desc: "Scheduled mowing, edge trimming, fertilization, weed control, soil aeration and overseeding.",
-  },
-  {
-    icon: Trees,
-    title: "Tree Trimming & Removal",
-    desc: "Crown shaping, structural pruning, hazardous deadwood removal, felling and clean stump grinding.",
-  },
-];
+
 
 const process = [
   {
@@ -125,7 +89,7 @@ const projects = [
 
 function Index() {
   return (
-    <div className="relative w-full font-body" style={{ backgroundColor: "#0b1410", color: "#eef3ee" }}>
+    <div className="relative w-full font-body" style={{ backgroundColor: "#ffffff", color: "#1a1a2e" }}>
       {/* ============== HERO ============== */}
       <section
         id="home"
@@ -160,7 +124,7 @@ function Index() {
             <a
               href="#contact"
               className="rounded-full px-5 py-2.5 text-sm font-medium transition-transform duration-200 hover:scale-[1.03]"
-              style={{ backgroundColor: "#b9d77a", color: "#0b1410" }}
+              style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
             >
               Free Consultation
             </a>
@@ -205,7 +169,7 @@ function Index() {
             <a
               href="#contact"
               className="rounded-full px-10 py-4 text-base transition-transform duration-200 hover:scale-[1.03]"
-              style={{ backgroundColor: "#b9d77a", color: "#0b1410" }}
+              style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
             >
               Get a Free Site Visit
             </a>
@@ -221,7 +185,7 @@ function Index() {
       </section>
 
       {/* ============== STATS ============== */}
-      <section className="relative z-10 py-16 md:py-20 px-6" style={{ backgroundColor: "#0f1c16" }}>
+      <section className="relative z-10 py-16 md:py-20 px-6" style={{ backgroundColor: "#f7f8f6" }}>
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { v: "19+", l: "Years Active" },
@@ -232,11 +196,11 @@ function Index() {
             <div key={s.l}>
               <div
                 className="font-display text-5xl md:text-6xl"
-                style={{ color: "#b9d77a" }}
+                style={{ color: "#6b8f3c" }}
               >
                 {s.v}
               </div>
-              <div className="mt-2 text-sm uppercase tracking-widest text-white/60">
+              <div className="mt-2 text-sm uppercase tracking-widest" style={{ color: "#6b7280" }}>
                 {s.l}
               </div>
             </div>
@@ -248,45 +212,21 @@ function Index() {
       <section id="services" className="relative py-24 md:py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-16">
-            <span className="text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="text-xs uppercase tracking-[0.3em]" style={{ color: "#6b7280" }}>
               What we do
             </span>
             <h2
-              className="font-display text-4xl md:text-6xl mt-4 text-white"
-              style={{ letterSpacing: "-1.2px", lineHeight: 1 }}
+              className="font-display text-4xl md:text-6xl mt-4"
+              style={{ letterSpacing: "-1.2px", lineHeight: 1, color: "#1a1a2e" }}
             >
               Six disciplines.{" "}
-              <em className="italic" style={{ color: "#b9d77a" }}>
+              <em className="italic" style={{ color: "#6b8f3c" }}>
                 One green vision.
               </em>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s) => (
-              <div
-                key={s.title}
-                className="group p-8 rounded-2xl transition-all hover:-translate-y-1"
-                style={{
-                  backgroundColor: "#0f1c16",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: "rgba(185,215,122,0.15)" }}
-                >
-                  <s.icon className="w-6 h-6" style={{ color: "#b9d77a" }} />
-                </div>
-                <h3 className="font-display text-2xl text-white mb-3">
-                  {s.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-white/65">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ExpandOnHover />
         </div>
       </section>
 
@@ -294,24 +234,24 @@ function Index() {
       <section
         id="about"
         className="relative py-24 md:py-32 px-6"
-        style={{ backgroundColor: "#0f1c16" }}
+        style={{ backgroundColor: "#f7f8f6" }}
       >
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <span className="text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="text-xs uppercase tracking-[0.3em]" style={{ color: "#6b7280" }}>
               Our story
             </span>
             <h2
-              className="font-display text-4xl md:text-6xl mt-4 text-white"
-              style={{ letterSpacing: "-1.2px", lineHeight: 1 }}
+              className="font-display text-4xl md:text-6xl mt-4"
+              style={{ letterSpacing: "-1.2px", lineHeight: 1, color: "#1a1a2e" }}
             >
               Engineered green,{" "}
-              <em className="italic" style={{ color: "#b9d77a" }}>
+              <em className="italic" style={{ color: "#6b8f3c" }}>
                 since 2005.
               </em>
             </h2>
-            <p className="mt-6 text-white/70 leading-relaxed">
-              Founded by <strong className="text-white">KML Reddy</strong>,
+            <p className="mt-6 leading-relaxed" style={{ color: "#4b5563" }}>
+              Founded by <strong style={{ color: "#1a1a2e" }}>KML Reddy</strong>,
               ABITEJ ENTERPRISES has been the trusted landscape development
               partner for residences, commercial campuses and farmhouses across
               Telangana and Andhra Pradesh. Backed by a Head Horticulturist and
@@ -319,12 +259,12 @@ function Index() {
               precision and care.
             </p>
             <blockquote
-              className="mt-8 pl-6 italic font-display text-2xl text-white/90"
-              style={{ borderLeft: "2px solid #b9d77a" }}
+              className="mt-8 pl-6 italic font-display text-2xl"
+              style={{ borderLeft: "2px solid #b9d77a", color: "#1a1a2e" }}
             >
               “Quality is not just what we deliver — it is who we are. Every
               project is a promise kept.”
-              <footer className="not-italic text-sm text-white/50 mt-3 font-body">
+              <footer className="not-italic text-sm mt-3 font-body" style={{ color: "#6b7280" }}>
                 — KML Reddy, Founder & Director
               </footer>
             </blockquote>
@@ -341,13 +281,13 @@ function Index() {
                 key={c.t}
                 className="p-6 rounded-2xl"
                 style={{
-                  backgroundColor: "#0b1410",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e5e7eb",
                 }}
               >
-                <c.icon className="w-6 h-6 mb-4" style={{ color: "#b9d77a" }} />
-                <div className="font-display text-xl text-white">{c.t}</div>
-                <div className="text-xs text-white/55 mt-1">{c.d}</div>
+                <c.icon className="w-6 h-6 mb-4" style={{ color: "#6b8f3c" }} />
+                <div className="font-display text-xl" style={{ color: "#1a1a2e" }}>{c.t}</div>
+                <div className="text-xs mt-1" style={{ color: "#6b7280" }}>{c.d}</div>
               </div>
             ))}
           </div>
@@ -358,15 +298,15 @@ function Index() {
       <section id="process" className="relative py-24 md:py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-16">
-            <span className="text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="text-xs uppercase tracking-[0.3em]" style={{ color: "#6b7280" }}>
               How we work
             </span>
             <h2
-              className="font-display text-4xl md:text-6xl mt-4 text-white"
-              style={{ letterSpacing: "-1.2px", lineHeight: 1 }}
+              className="font-display text-4xl md:text-6xl mt-4"
+              style={{ letterSpacing: "-1.2px", lineHeight: 1, color: "#1a1a2e" }}
             >
               Four steps,{" "}
-              <em className="italic" style={{ color: "#b9d77a" }}>
+              <em className="italic" style={{ color: "#6b8f3c" }}>
                 zero guesswork.
               </em>
             </h2>
@@ -378,20 +318,20 @@ function Index() {
                 key={p.n}
                 className="p-8 rounded-2xl h-full"
                 style={{
-                  backgroundColor: "#0f1c16",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "#f7f8f6",
+                  border: "1px solid #e5e7eb",
                 }}
               >
                 <div
                   className="font-display text-5xl mb-6"
-                  style={{ color: "#b9d77a" }}
+                  style={{ color: "#6b8f3c" }}
                 >
                   {p.n}
                 </div>
-                <h3 className="font-display text-2xl text-white mb-3">
+                <h3 className="font-display text-2xl mb-3" style={{ color: "#1a1a2e" }}>
                   {p.title}
                 </h3>
-                <p className="text-sm text-white/65 leading-relaxed">{p.desc}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{p.desc}</p>
               </div>
             ))}
           </div>
@@ -402,19 +342,19 @@ function Index() {
       <section
         id="projects"
         className="relative py-24 md:py-32 px-6"
-        style={{ backgroundColor: "#0f1c16" }}
+        style={{ backgroundColor: "#f7f8f6" }}
       >
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-16">
-            <span className="text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="text-xs uppercase tracking-[0.3em]" style={{ color: "#6b7280" }}>
               Verified projects
             </span>
             <h2
-              className="font-display text-4xl md:text-6xl mt-4 text-white"
-              style={{ letterSpacing: "-1.2px", lineHeight: 1 }}
+              className="font-display text-4xl md:text-6xl mt-4"
+              style={{ letterSpacing: "-1.2px", lineHeight: 1, color: "#1a1a2e" }}
             >
               Trusted across{" "}
-              <em className="italic" style={{ color: "#b9d77a" }}>
+              <em className="italic" style={{ color: "#6b8f3c" }}>
                 two states.
               </em>
             </h2>
@@ -426,19 +366,19 @@ function Index() {
                 key={p.name}
                 className="p-8 rounded-2xl flex flex-col"
                 style={{
-                  backgroundColor: "#0b1410",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e5e7eb",
                 }}
               >
-                <div className="text-xs uppercase tracking-widest" style={{ color: "#b9d77a" }}>
+                <div className="text-xs uppercase tracking-widest" style={{ color: "#6b8f3c" }}>
                   {p.type}
                 </div>
-                <p className="font-display text-2xl text-white mt-4 leading-snug">
+                <p className="font-display text-2xl mt-4 leading-snug" style={{ color: "#1a1a2e" }}>
                   “{p.quote}”
                 </p>
                 <div className="mt-auto pt-8">
-                  <div className="text-white font-medium">{p.name}</div>
-                  <div className="text-xs text-white/55">{p.location}</div>
+                  <div className="font-medium" style={{ color: "#1a1a2e" }}>{p.name}</div>
+                  <div className="text-xs" style={{ color: "#6b7280" }}>{p.location}</div>
                 </div>
               </div>
             ))}
@@ -449,19 +389,19 @@ function Index() {
       {/* ============== CONTACT ============== */}
       <section id="contact" className="relative py-24 md:py-32 px-6">
         <div className="max-w-5xl mx-auto text-center">
-          <span className="text-xs uppercase tracking-[0.3em] text-white/50">
+          <span className="text-xs uppercase tracking-[0.3em]" style={{ color: "#6b7280" }}>
             Get in touch
           </span>
           <h2
-            className="font-display text-4xl md:text-7xl mt-4 text-white"
-            style={{ letterSpacing: "-1.6px", lineHeight: 1 }}
+            className="font-display text-4xl md:text-7xl mt-4"
+            style={{ letterSpacing: "-1.6px", lineHeight: 1, color: "#1a1a2e" }}
           >
             Let's shape your{" "}
-            <em className="italic" style={{ color: "#b9d77a" }}>
+            <em className="italic" style={{ color: "#6b8f3c" }}>
               green canvas.
             </em>
           </h2>
-          <p className="mt-6 text-white/70 max-w-xl mx-auto">
+          <p className="mt-6 max-w-xl mx-auto" style={{ color: "#6b7280" }}>
             We respond to every enquiry within 24 hours with an initial
             assessment or quote.
           </p>
@@ -496,17 +436,17 @@ function Index() {
                 <Wrap
                   key={c.label}
                   href={c.href}
-                  className="p-6 rounded-2xl block transition-colors hover:bg-white/[0.03]"
+                  className="p-6 rounded-2xl block transition-colors"
                   style={{
-                    backgroundColor: "#0f1c16",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    backgroundColor: "#f7f8f6",
+                    border: "1px solid #e5e7eb",
                   }}
                 >
-                  <c.icon className="w-5 h-5 mb-3" style={{ color: "#b9d77a" }} />
-                  <div className="text-[10px] uppercase tracking-widest text-white/50">
+                  <c.icon className="w-5 h-5 mb-3" style={{ color: "#6b8f3c" }} />
+                  <div className="text-[10px] uppercase tracking-widest" style={{ color: "#6b7280" }}>
                     {c.label}
                   </div>
-                  <div className="text-white mt-1 text-sm break-words">
+                  <div className="mt-1 text-sm break-words" style={{ color: "#1a1a2e" }}>
                     {c.value}
                   </div>
                 </Wrap>
@@ -517,7 +457,7 @@ function Index() {
           <a
             href="tel:+919849821628"
             className="inline-block mt-14 rounded-full px-12 py-5 text-base transition-transform duration-200 hover:scale-[1.03]"
-            style={{ backgroundColor: "#b9d77a", color: "#0b1410" }}
+            style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
           >
             Call Now for a Free Consultation
           </a>
@@ -526,10 +466,11 @@ function Index() {
 
       {/* ============== FOOTER ============== */}
       <footer
-        className="relative px-6 py-10 text-center text-xs text-white/50"
+        className="relative px-6 py-10 text-center text-xs"
         style={{
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-          backgroundColor: "#0b1410",
+          borderTop: "1px solid #e5e7eb",
+          backgroundColor: "#f7f8f6",
+          color: "#6b7280",
         }}
       >
         © {new Date().getFullYear()} ABITEJ ENTERPRISES · Where nature meets
