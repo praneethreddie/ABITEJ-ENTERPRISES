@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import HeroVideo from "@/components/HeroVideo";
 import ExpandOnHover from "@/components/ui/expand-cards";
@@ -10,6 +11,8 @@ import {
   Award,
   Users,
   Sparkles,
+  Menu,
+  X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -88,6 +91,8 @@ const projects = [
 ];
 
 function Index() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="relative w-full font-body" style={{ backgroundColor: "#ffffff", color: "#1a1a2e" }}>
       {/* ============== HERO ============== */}
@@ -98,7 +103,7 @@ function Index() {
         <HeroVideo />
 
         {/* Navigation */}
-        <nav className="relative z-10">
+        <nav className="relative z-20">
           <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-10 py-6">
             <a
               href="#home"
@@ -121,14 +126,52 @@ function Index() {
               ))}
             </ul>
 
-            <a
-              href="#contact"
-              className="rounded-full px-5 py-2.5 text-sm font-medium transition-transform duration-200 hover:scale-[1.03]"
-              style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
-            >
-              Free Consultation
-            </a>
+            <div className="flex items-center gap-4">
+              <a
+                href="#contact"
+                className="hidden sm:inline-block rounded-full px-5 py-2.5 text-sm font-medium transition-transform duration-200 hover:scale-[1.03]"
+                style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
+              >
+                Free Consultation
+              </a>
+
+              {/* Hamburger Button */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="lg:hidden flex items-center justify-center p-2 text-white hover:text-[#b9d77a] transition-colors focus:outline-none cursor-pointer"
+                aria-label="Toggle navigation menu"
+              >
+                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
+
+          {/* Mobile Drawer Menu */}
+          {isMenuOpen && (
+            <div className="absolute top-20 left-6 right-6 z-50 p-6 rounded-3xl bg-[#0c0e12]/95 backdrop-blur-lg border border-white/10 flex flex-col gap-6 lg:hidden shadow-2xl transition-all duration-300">
+              <ul className="flex flex-col gap-2">
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-base font-medium text-white/90 hover:text-[#b9d77a] transition-colors block py-2.5 border-b border-white/5"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="rounded-full w-full py-3.5 text-center text-sm font-semibold transition-transform duration-200 block shadow-lg"
+                style={{ backgroundColor: "#b9d77a", color: "#1a1a2e" }}
+              >
+                Free Consultation
+              </a>
+            </div>
+          )}
         </nav>
 
         {/* Hero content */}
@@ -147,7 +190,7 @@ function Index() {
 
           <h1
             className="font-display font-normal text-5xl sm:text-7xl md:text-[7.5rem] max-w-6xl text-white animate-fade-rise"
-            style={{ lineHeight: 0.95, letterSpacing: "-2.46px" }}
+            style={{ lineHeight: 0.95, letterSpacing: "clamp(-2.5px, -0.3vw, -0.8px)" }}
           >
             Where{" "}
             <em className="italic" style={{ color: "#b9d77a" }}>
@@ -270,7 +313,7 @@ function Index() {
             </blockquote>
           </div>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {[
               { icon: Award, t: "Founder-led", d: "KML Reddy at the helm" },
               { icon: Users, t: "Specialist team", d: "Horticulturist + Engineer" },
