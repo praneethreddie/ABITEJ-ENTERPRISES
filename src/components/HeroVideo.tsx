@@ -47,22 +47,18 @@ export default function HeroVideo() {
   }, []);
 
   return (
-    <div
-      className="absolute z-0"
-      style={{ top: "300px", inset: "auto 0 0 0" }}
-    >
-      <div className="relative">
-        <video
-          ref={videoRef}
-          src={VIDEO_URL}
-          muted
-          playsInline
-          autoPlay
-          className="w-full h-auto object-cover"
-          style={{ opacity: 0, transition: "opacity 0.05s linear" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
-      </div>
+    <div className="absolute inset-0 z-0 overflow-hidden">
+      <video
+        ref={videoRef}
+        src={VIDEO_URL}
+        muted
+        playsInline
+        autoPlay
+        className="w-full h-full object-cover"
+        style={{ opacity: 0, transition: "opacity 0.05s linear" }}
+      />
+      {/* Overlay tint for legibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
     </div>
   );
 }
